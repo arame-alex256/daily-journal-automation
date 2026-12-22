@@ -1,5 +1,6 @@
 from datetime import timedelta, date
 from pathlib import Path
+import os
 
 # Date with YYYY-MM-DD Format
 Today = date.today()
@@ -24,9 +25,13 @@ if Path.is_file(old_file):
         Path.write_text(self=output_file, data=Document_text)
         print(f"{output_file} Has Been Created!")  
     else:
+        # Save the New file
         output_file = output_dir/f'{Yesterday_str}.txt'
         Path.write_text(self=output_file, data=Document_text) 
         print(f"{output_file} Has Been Created!")
+    # Remove the yesterday file after backup
+    os.remove(old_file)
+    print("Old File Deleted")
 
 if Path.is_file(main_file):
     print(f'File {main_file} already exists')
