@@ -9,10 +9,24 @@ Yesterday_str = Yesterday.strftime("%Y-%m-%d")
 
 main_file = Path.home() / 'Desktop' / f'{Today_str}.txt'
 old_file = Path.home() / 'Desktop' / f'{Yesterday_str}.txt'
+output_dir = Path.home() / 'Documents' / 'daily'
 
+# Check if there is any file from yesterday
 if Path.is_file(old_file):
     Document_text = Path.read_text(self=old_file)
-    print(Document_text)
+    # If there is a file on saves folder with the same date (duplicate files)
+    if Path.is_file(output_dir/f'{Yesterday_str}.txt'):
+        # Save the file alongside a new number
+        num = 1
+        while Path.is_file(output_dir/f'{Yesterday_str}({num}).txt'):
+            num += 1
+        output_file = output_dir/f'{Yesterday_str}({num}).txt'
+        Path.write_text(self=output_file, data=Document_text)
+        print(f"{output_file} Has Been Created!")  
+    else:
+        output_file = output_dir/f'{Yesterday_str}.txt'
+        Path.write_text(self=output_file, data=Document_text) 
+        print(f"{output_file} Has Been Created!")
 
 if Path.is_file(main_file):
     print(f'File {main_file} already exists')
