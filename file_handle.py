@@ -1,8 +1,13 @@
 from datetime import datetime, date
 from pathlib import Path
 
-main_file = Path.home() / 'Desktop' / 'test.txt'
+# Date with YY-MM-DD Format
+Today = date.today().strftime("%Y-%m-%d")
 
-with open(main_file, 'r') as file:
-    for line in file:
-        print(line)
+main_file = Path.home() / 'Desktop' / f'{Today}.txt'
+
+if Path.is_file(main_file):
+    print(f'File {main_file} already exists')
+else:
+    with open(main_file, 'w') as file:
+        print(f'File {main_file} has created')
