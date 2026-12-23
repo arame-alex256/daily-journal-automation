@@ -13,17 +13,17 @@ A local, Windows-only Python automation setup that rotates daily `%Y-%m-%d.txt` 
 
 * **OS:** Windows (tested with `taskschd.msc` and `Microsoft-Windows-TaskScheduler/Operational`).
 * **Python:** A working local `python.exe` / `pythonw.exe` installation accessible in the task's execution context (avoid relying on unverified virtual environment shims or mapped network drives).
-* **Script:** Your existing rotation script (e.g., `rotate_logs.py`) updated to handle previous-day targeting, copy verification, safe deletion, and logging.
+* **Script:** Your existing rotation script (e.g., `file_handle.py`) updated to handle previous-day targeting, copy verification, safe deletion, and logging.
 
 ## How to Run & Automate
 
 ### 1. Manual / Staging Verification
 
-1. Create two temporary folders (`active_test` and `archive_test`) with sample `%Y-%m-%d.txt` files.
+1. Create a temporary folders (`Documents/daily`) and in `Desktop` a file with sample `%Y-%m-%d.txt`.
 2. Run your Python script manually from a terminal and verify:
-* Yesterday's file exists in `archive_test` with non-zero content.
-* Yesterday's file is removed from `active_test`.
-* Today's `%Y-%m-%d.txt` exists in `active_test`.
+* Yesterday's file exists in `Documents/daily`.
+* Yesterday's file is removed from `Desktop`.
+* Today's `%Y-%m-%d.txt` exists in `Desktop`.
 
 
 
@@ -32,11 +32,11 @@ A local, Windows-only Python automation setup that rotates daily `%Y-%m-%d.txt` 
 1. Open **Task Scheduler** (`Win + R` → `taskschd.msc`) → **Task Scheduler Library** → **Create Task…**.
 2. **General:**
 * Name: `daily-journal-automation`
-* Choose an account/logon mode that matches your folder permissions (avoid mismatches between per-user `AppData` paths and `SYSTEM` / `S-1-5-18`).
+* Choose an account/logon mode that matches your folder permissions.
 
 
 3. **Triggers:**
-* **Daily** starting at a post-midnight buffer (e.g., `00:05:00`).
+* **Daily** starting at a post-midnight buffer (e.g., `00:05:00`, `00:15:00`).
 
 
 4. **Actions:**
