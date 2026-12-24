@@ -5,7 +5,7 @@ A local, Windows-only Python automation setup that rotates daily `%Y-%m-%d.txt` 
 ## What It Does
 
 * **Checks today's file:** Verifies whether a `%Y-%m-%d.txt` file exists for the current date and creates it if missing.
-* **Archives the previous day's file:** Copies the prior day's `.txt` file into a separate archive directory and verifies the copy before removal. Supports more than one archive and stores them with (N+1) after the date. 
+* **Archives the previous day's file:** Copies the prior day's `.txt` file into a separate archive with its specify month directory and verifies the copy before removal. Supports more than one archive and stores them with (N+1) after the date. 
 * **Clears active space & repeats:** Deletes the archived source file from the active directory after verification, then ensures the new day's `%Y-%m-%d.txt` file is ready for the next cycle.
 * **Runs locally on a schedule:** Triggered once per day by **Windows Task Scheduler** (recommended slightly after midnight, e.g., `00:05` or `00:15`, with catch-up enabled for sleep/shutdown gaps).
 
